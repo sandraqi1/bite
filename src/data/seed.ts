@@ -1,0 +1,468 @@
+import type {
+  Chef,
+  Client,
+  JobPosting,
+  MenuItem,
+  Order,
+  StaffMember,
+} from '../types'
+
+export const avatar = (seed: string | number) =>
+  `https://i.pravatar.cc/120?img=${typeof seed === 'number' ? seed : seed}`
+
+export const food = (seed: string) =>
+  `https://picsum.photos/seed/${seed}/600/400`
+
+export const menuItems: MenuItem[] = [
+  {
+    id: 'm1',
+    name: 'Lumpia with Sauce',
+    price: 12,
+    category: 'Appetizers',
+    description:
+      'Golden crispy spring rolls stuffed with seasoned minced pork and garden vegetables, served with our signature sweet chili garlic sauce.',
+    image: food('lumpia'),
+    tag: "Seller's Choice",
+  },
+  {
+    id: 'm2',
+    name: 'Fish and Veggie',
+    price: 12,
+    category: 'Appetizers',
+    description:
+      'Delicate steamed fish paired with crisp bok choy and snap peas, finished with a ginger-infused soy drizzle and microgreens.',
+    image: food('fishveggie'),
+  },
+  {
+    id: 'm3',
+    name: 'Tofu Chili',
+    price: 12,
+    category: 'Appetizers',
+    description:
+      'Wok-fried silken tofu cubes tossed in a bold szechuan chili paste, topped with fresh scallions and toasted sesame.',
+    image: food('tofuchili'),
+    spicy: true,
+  },
+  {
+    id: 'm4',
+    name: 'Egg and Cucumber',
+    price: 12,
+    category: 'Appetizers',
+    description:
+      'Traditional tea-stained soft boiled eggs served alongside paper-thin chilled cucumber ribbons and a light rice wine vinaigrette.',
+    image: food('eggcucumber'),
+  },
+  {
+    id: 'm5',
+    name: 'Margherita Pizza',
+    price: 18,
+    category: 'Main Course',
+    description:
+      'Wood-fired sourdough crust with San Marzano tomato, fresh mozzarella di bufala, and hand-torn basil.',
+    image: food('pizza'),
+  },
+  {
+    id: 'm6',
+    name: 'Braised Lamb',
+    price: 26,
+    category: 'Main Course',
+    description:
+      'Slow-braised lamb shank in a rich red wine reduction over creamy parmesan polenta.',
+    image: food('lamb'),
+    tag: 'Chef Special',
+  },
+  {
+    id: 'm7',
+    name: 'Sushi Platter',
+    price: 32,
+    category: 'Main Course',
+    description:
+      'Chef-selected assortment of nigiri and maki featuring the day’s freshest catch.',
+    image: food('sushi'),
+  },
+  {
+    id: 'm8',
+    name: 'Tiramisu',
+    price: 9,
+    category: 'Desserts',
+    description:
+      'Espresso-soaked ladyfingers layered with mascarpone cream and a dusting of cocoa.',
+    image: food('tiramisu'),
+  },
+  {
+    id: 'm9',
+    name: 'Lava Cake',
+    price: 10,
+    category: 'Desserts',
+    description:
+      'Warm dark chocolate cake with a molten center, served with vanilla bean gelato.',
+    image: food('lavacake'),
+    tag: 'Popular',
+  },
+  {
+    id: 'm10',
+    name: 'Fresh Lemonade',
+    price: 6,
+    category: 'Drinks',
+    description: 'Hand-pressed lemons, cane sugar, and a hint of mint over crushed ice.',
+    image: food('lemonade'),
+  },
+  {
+    id: 'm11',
+    name: 'Green Tea',
+    price: 4,
+    category: 'Drinks',
+    description: 'Premium Japanese sencha, steeped to order.',
+    image: food('greentea'),
+  },
+  {
+    id: 'm12',
+    name: 'Sparkling Water',
+    price: 4,
+    category: 'Drinks',
+    description: 'Italian sparkling mineral water with a citrus twist.',
+    image: food('sparkling'),
+  },
+]
+
+export const orders: Order[] = [
+  {
+    id: '#1042',
+    customer: 'James Carter',
+    table: 'Table 4',
+    avatar: avatar(11),
+    items: [
+      { name: 'Beef Burger', qty: 2 },
+      { name: 'Coke', qty: 1 },
+      { name: 'Fries', qty: 1 },
+    ],
+    total: 34.5,
+    time: '2 mins ago',
+    status: 'New Order',
+  },
+  {
+    id: '#1041',
+    customer: 'Sophia Lee',
+    table: 'Table 7',
+    avatar: avatar(5),
+    items: [
+      { name: 'Margherita Pizza', qty: 1 },
+      { name: 'Lemonade', qty: 2 },
+    ],
+    total: 27,
+    time: '5 mins ago',
+    status: 'New Order',
+  },
+  {
+    id: '#1040',
+    customer: 'Marcus Hill',
+    table: 'Table 2',
+    avatar: avatar(12),
+    items: [
+      { name: 'Tacos', qty: 3 },
+      { name: 'Nachos', qty: 1 },
+      { name: 'Juice', qty: 2 },
+    ],
+    total: 41.8,
+    time: '8 mins ago',
+    status: 'New Order',
+  },
+  {
+    id: '#1039',
+    customer: 'Priya Sharma',
+    table: 'Table 9',
+    avatar: avatar(9),
+    items: [
+      { name: 'Pasta', qty: 1 },
+      { name: 'Garlic Bread', qty: 1 },
+    ],
+    total: 22.9,
+    time: '11 mins ago',
+    status: 'New Order',
+  },
+  {
+    id: '#1038',
+    customer: 'Daniel Brooks',
+    table: 'Table 1',
+    avatar: avatar(13),
+    items: [
+      { name: 'Steak', qty: 2 },
+      { name: 'Wine', qty: 1 },
+      { name: 'Salad', qty: 1 },
+    ],
+    total: 78,
+    time: '14 mins ago',
+    status: 'New Order',
+  },
+  {
+    id: '#1037',
+    customer: 'Alex Morgan',
+    table: 'Table 3',
+    avatar: avatar(14),
+    items: [
+      { name: 'Salmon', qty: 1 },
+      { name: 'Sparkling Water', qty: 2 },
+    ],
+    total: 45,
+    time: '18 mins ago',
+    status: 'In Progress',
+  },
+  {
+    id: '#1036',
+    customer: 'Elena Torres',
+    table: 'Table 6',
+    avatar: avatar(16),
+    items: [
+      { name: 'Chicken Wrap', qty: 2 },
+      { name: 'Smoothie', qty: 1 },
+    ],
+    total: 31.2,
+    time: '22 mins ago',
+    status: 'In Progress',
+  },
+  {
+    id: '#1035',
+    customer: 'Ryan Zhang',
+    table: 'Table 11',
+    avatar: avatar(17),
+    items: [
+      { name: 'Sushi Roll', qty: 3 },
+      { name: 'Miso Soup', qty: 2 },
+      { name: 'Green Tea', qty: 1 },
+    ],
+    total: 58.4,
+    time: '27 mins ago',
+    status: 'In Progress',
+  },
+]
+
+export const staff: StaffMember[] = [
+  {
+    id: '#1042',
+    name: 'James Carter',
+    table: 'Table 4',
+    avatar: avatar(11),
+    role: 'Waiter',
+    orders: [
+      { name: 'Beef Burger', qty: 2 },
+      { name: 'Coke', qty: 1 },
+      { name: 'Fries', qty: 1 },
+    ],
+    total: 34.5,
+    time: '2 mins ago',
+    status: 'New Order',
+    state: 'Present',
+  },
+  {
+    id: '#1041',
+    name: 'Sophia Lee',
+    table: 'Table 7',
+    avatar: avatar(5),
+    role: 'Waitress',
+    orders: [
+      { name: 'Margherita Pizza', qty: 1 },
+      { name: 'Lemonade', qty: 2 },
+    ],
+    total: 27,
+    time: '5 mins ago',
+    status: 'New Order',
+    state: 'Present',
+  },
+  {
+    id: '#1040',
+    name: 'Marcus Hill',
+    table: 'Table 2',
+    avatar: avatar(12),
+    role: 'Chef',
+    orders: [
+      { name: 'Tacos', qty: 3 },
+      { name: 'Nachos', qty: 1 },
+      { name: 'Juice', qty: 2 },
+    ],
+    total: 41.8,
+    time: '8 mins ago',
+    status: 'New Order',
+    state: 'Present',
+  },
+  {
+    id: '#1039',
+    name: 'Priya Sharma',
+    table: 'Table 9',
+    avatar: avatar(9),
+    role: 'Hygiene',
+    orders: [{ name: 'Pasta', qty: 1 }, { name: 'Garlic Bread', qty: 1 }],
+    total: 22.9,
+    time: '11 mins ago',
+    status: 'New Order',
+    state: 'Present',
+  },
+  {
+    id: '#1038',
+    name: 'Daniel Brooks',
+    table: 'Table 1',
+    avatar: avatar(13),
+    role: 'Waiter',
+    orders: [{ name: 'Steak', qty: 2 }, { name: 'Wine', qty: 1 }],
+    total: 78,
+    time: '14 mins ago',
+    status: 'New Order',
+    state: 'Present',
+  },
+  {
+    id: '#1037',
+    name: 'Alex Morgan',
+    table: 'Table 3',
+    avatar: avatar(14),
+    role: 'Chef',
+    time: '2 days ago',
+    status: 'Hospital',
+    state: 'Absent',
+  },
+  {
+    id: '#1036',
+    name: 'Elena Torres',
+    table: 'Table 6',
+    avatar: avatar(16),
+    role: 'Chef',
+    time: '1 week ago',
+    status: 'Hospital',
+    state: 'Absent',
+  },
+  {
+    id: '#1035',
+    name: 'Ryan Zhang',
+    table: 'Table 11',
+    avatar: avatar(17),
+    role: 'Waiter',
+    time: '4 weeks ago',
+    status: 'Hospital',
+    state: 'Absent',
+  },
+]
+
+export const chefs: Chef[] = [
+  {
+    id: 'c1',
+    name: 'Alex Renard',
+    title: 'Executive Chef',
+    specialty: 'French Fusion',
+    experience: '12+ Years Exp',
+    rating: 4.9,
+    location: 'New York',
+    tags: ['12+ Years Exp', 'Michelin Trained'],
+    image: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&q=80',
+    availability: 'Available Now',
+    verified: true,
+  },
+  {
+    id: 'c2',
+    name: 'Marcus Thorne',
+    title: 'Pastry Chef',
+    specialty: 'Contemporary Dessert',
+    experience: '8 Years Exp',
+    rating: 4.8,
+    location: 'London',
+    tags: ['8 Years Exp', 'Artisanal Baking'],
+    image: 'https://images.unsplash.com/photo-1583394293214-28ded15ee548?w=600&q=80',
+    availability: 'Available Now',
+    verified: true,
+  },
+  {
+    id: 'c3',
+    name: 'Elena Santos',
+    title: 'Sous Chef',
+    specialty: 'Mediterranean',
+    experience: '10 Years Exp',
+    rating: 5.0,
+    location: 'Tokyo',
+    tags: ['10 Years Exp', 'Fine Dining'],
+    image: 'https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=600&q=80',
+    availability: 'Next Week',
+    verified: true,
+  },
+  {
+    id: 'c4',
+    name: 'Kenji Yamamoto',
+    title: 'Sushi Master',
+    specialty: 'Traditional Japanese',
+    experience: '15+ Years Exp',
+    rating: 4.9,
+    location: 'Osaka',
+    tags: ['15+ Years Exp', 'Omakase Expert'],
+    image: 'https://images.unsplash.com/photo-1581299894007-aaa50297cf16?w=600&q=80',
+    availability: 'Available Now',
+    verified: true,
+  },
+  {
+    id: 'c5',
+    name: 'Andre Dupont',
+    title: 'Sous Chef',
+    specialty: 'Fine Dining',
+    experience: '6 Years Exp',
+    rating: 4.7,
+    location: 'Paris',
+    tags: ['Fine Dining', 'Molecular', 'Fusion'],
+    image: 'https://images.unsplash.com/photo-1566554273541-37a9ca77b91f?w=600&q=80',
+    availability: 'Contract',
+    verified: true,
+  },
+  {
+    id: 'c6',
+    name: 'Maria Garcia',
+    title: 'Head Chef',
+    specialty: 'Spanish Tapas',
+    experience: '10 Years Exp',
+    rating: 4.9,
+    location: 'Madrid',
+    tags: ['Spanish', 'Tapas', 'Vegan'],
+    image: 'https://images.unsplash.com/photo-1595257841889-eca2678454e2?w=600&q=80',
+    availability: 'Available Now',
+    verified: true,
+  },
+]
+
+export const clients: Client[] = [
+  { id: 'cl1', name: 'La Belle Époque', city: 'Paris, France', category: 'RESTO', signup: 'Jun 24, 2025', plan: 'Pro', status: 'Active' },
+  { id: 'cl2', name: 'The Grand Meridian', city: 'London, UK', category: 'HOTEL', signup: 'Jun 23, 2025', plan: 'Enterprise', status: 'Active' },
+  { id: 'cl3', name: 'The Rusty Anchor', city: 'Dublin, Ireland', category: 'PUB', signup: 'Jun 22, 2025', plan: 'Starter', status: 'Trial' },
+  { id: 'cl4', name: 'Sakura Bistro', city: 'Tokyo, Japan', category: 'RESTO', signup: 'Jun 21, 2025', plan: 'Pro', status: 'Active' },
+  { id: 'cl5', name: 'Casa Royale Hotel', city: 'Milan, Italy', category: 'HOTEL', signup: 'Jun 20, 2025', plan: 'Enterprise', status: 'Pending' },
+]
+
+export const jobs: JobPosting[] = [
+  { id: 'j1', title: 'Sous Chef', restaurant: 'Bella Vista', location: 'San Francisco, CA', pay: '$68k–$82k', type: 'Full-time', posted: '2 days ago' },
+  { id: 'j2', title: 'Pastry Chef', restaurant: "Navarro's Kitchen", location: 'Austin, TX', pay: '$55k–$70k', type: 'Full-time', posted: '4 days ago' },
+  { id: 'j3', title: 'Line Cook', restaurant: 'La Belle Époque', location: 'New York, NY', pay: '$22–$28 / hr', type: 'Contract', posted: '1 week ago' },
+  { id: 'j4', title: 'Executive Chef', restaurant: 'The Grand Meridian', location: 'London, UK', pay: '£60k–£90k', type: 'Full-time', posted: '1 week ago' },
+]
+
+export const revenueTrend = [
+  { d: 'Jun 1', revenue: 800, orders: 42 },
+  { d: 'Jun 4', revenue: 1200, orders: 55 },
+  { d: 'Jun 7', revenue: 1000, orders: 48 },
+  { d: 'Jun 10', revenue: 1500, orders: 60 },
+  { d: 'Jun 13', revenue: 1300, orders: 58 },
+  { d: 'Jun 16', revenue: 1800, orders: 70 },
+  { d: 'Jun 19', revenue: 1700, orders: 66 },
+  { d: 'Jun 22', revenue: 2100, orders: 82 },
+  { d: 'Jun 25', revenue: 2000, orders: 78 },
+  { d: 'Jun 28', revenue: 2400, orders: 95 },
+]
+
+export const chatChannels = [
+  { id: 'kitchen', name: 'Kitchen Team', preview: 'Marcus: Order up for table 4!', time: '12m', group: true },
+  { id: 'foh', name: 'Front of House', preview: 'Priya: Guest at table 2 is a VIP...', time: '1h', group: true },
+]
+
+export const chatDirect = [
+  { id: 'dm1', name: 'Marcus Hill', preview: "I'll have the prep list ready by...", time: '2m', img: avatar(12) },
+  { id: 'dm2', name: 'Priya Sharma', preview: 'Did you see the new schedule?', time: '5h', img: avatar(9) },
+  { id: 'dm3', name: 'Elena Rossi', preview: 'Thanks for the update!', time: '1d', img: avatar(16) },
+]
+
+export const chatMessages = [
+  { id: 1, from: 'Marcus Hill', img: avatar(12), me: false, text: "Hey team, we've got a busy lunch service today. Let's make sure the special (Braised Lamb) is prepped and ready by 11:45.", time: '11:24 AM' },
+  { id: 2, from: 'Marcus Hill', img: avatar(12), me: false, text: 'Also, checking on the stock for the risotto. Priya, can you confirm we have enough arborio rice?', time: '11:26 AM' },
+  { id: 3, from: 'You', img: avatar(33), me: true, text: "I'll check the pantry now. Marcus, the lamb is already in the oven. Everything looks good for the 11:45 target!", time: '11:28 AM' },
+  { id: 4, from: 'Priya Sharma', img: avatar(9), me: false, text: "Confirmed — we're fully stocked on arborio. I'll bring some up.", time: '11:32 AM' },
+]
